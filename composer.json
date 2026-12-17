@@ -1,0 +1,26 @@
+{
+	"require-dev": {
+		"shardj/zf1-future": "^1.27",
+		"php/gen-stub": "8.6.0"
+	},
+	"repositories": [
+		{
+			"type": "package",
+			"package": {
+				"name": "php/gen-stub",
+				"version": "8.6.0",
+				"dist": {
+					"url": "https://raw.githubusercontent.com/php/php-src/php-8.6.0/build/gen_stub.php",
+					"type": "file"
+				}
+			}
+		}
+	],
+	"scripts": {
+		"build": [
+			"@php vendor/php/gen-stub/gen_stub.php stubs",
+			"find stubs -name '*.h' -exec bash -c 'for f; do rel=\"${f#stubs/}\"; dest=\"zend/${rel,,}\"; mkdir -p \"$(dirname \"$dest\")\" && cp \"$f\" \"$dest\"; done' _ {} +",
+			"SANITIZE=1 ./build.sh"
+		]
+	}
+}
