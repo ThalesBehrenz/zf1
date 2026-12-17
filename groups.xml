@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<groups>
+    <group id="Zend" title="Zend" brief="">
+        <group id="Zend_Acl" title="Acl" brief="Access Control Lists">
+            <group id="Zend_Acl_Resource" title="Resource" brief="" />
+            <group id="Zend_Acl_Role" title="Role" brief="" />
+        </group>
+        <group id="Zend_Auth" title="Auth" brief="">
+            <group id="Zend_Auth_Storage" title="Storage" brief="" />
+            <group id="Zend_Auth_Adapter" title="Adapter" brief="" />
+        </group>
+        <group id="Zend_Filter" title="Filter" brief="">
+        </group>
+    </group>
+</groups>
