@@ -5,3 +5,5 @@ IndentWidth: 4
 BreakBeforeBraces: Linux
 ColumnLimit: 120
 SortIncludes: false
+MacroBlockBegin: "^ZEND_PARSE_PARAMETERS_START$"
+MacroBlockEnd: "^ZEND_PARSE_PARAMETERS_END$"
