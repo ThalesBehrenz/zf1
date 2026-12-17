@@ -28,6 +28,7 @@
 		],
 		"build:docs": "doxygen Doxyfile",
 		"build:checklist": "@php generate_checklist.php",
-		"build:docs-groups": "@php generate_dox_groups.php"
+		"build:docs-groups": "@php generate_dox_groups.php",
+		"coverage": "./coverage.sh"
 	}
 }
