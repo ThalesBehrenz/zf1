@@ -1,0 +1,10 @@
+site_name: PHP Extension
+docs_dir: docs
+
+theme:
+  name: material
+  palette:
+    scheme: slate # Dunkles Theme (für helles Theme 'default' nutzen)
+
+nav:
+  - Startseite: index.md
