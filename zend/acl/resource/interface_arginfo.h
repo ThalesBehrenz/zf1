@@ -1,4 +1,4 @@
-/* This is a generated file, edit Interface.stub.php instead.
+/* This is a generated file, edit interface.stub.php instead.
  * Stub hash: 7680837da4c667cce114539f4c05ca0a180c8b5b */
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_Zend_Acl_Resource_InterfaceResource_getResourceId, 0, 0, IS_STRING, 0)

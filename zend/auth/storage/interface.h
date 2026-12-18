@@ -1,0 +1,8 @@
+#ifndef PHP_ZF1_AUTH_STORAGE_INTERFACE_H
+#define PHP_ZF1_AUTH_STORAGE_INTERFACE_H
+
+extern zend_class_entry *zf1_zend_auth_storage_interface_ce;
+
+ZEND_MODULE_STARTUP_D(Zend_Auth_Storage_Interface);
+
+#endif // PHP_ZF1_AUTH_STORAGE_INTERFACE_H
