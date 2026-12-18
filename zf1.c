@@ -1,5 +1,5 @@
 /**
- * @file zf1.c
+ * @file
  * @brief
  */
 
@@ -9,11 +9,19 @@
 
 #include "php_zf1.h"
 
+ZEND_MODULE_STARTUP_D(Zend_Exception);
+ZEND_MODULE_STARTUP_D(Zend_Acl_Exception);
+ZEND_MODULE_STARTUP_D(Zend_Acl_Role_Registry_Exception);
 ZEND_MODULE_STARTUP_D(Zend_Acl_Resource_Interface);
 ZEND_MODULE_STARTUP_D(Zend_Acl_Role_Interface);
+ZEND_MODULE_STARTUP_D(Zend_Auth_Exception);
 ZEND_MODULE_STARTUP_D(Zend_Auth_Storage_Interface);
 ZEND_MODULE_STARTUP_D(Zend_Auth_Adapter_Interface);
+ZEND_MODULE_STARTUP_D(Zend_Application_Exception);
+ZEND_MODULE_STARTUP_D(Zend_Application_Resource_Exception);
 ZEND_MODULE_STARTUP_D(Zend_Filter_Interface);
+ZEND_MODULE_STARTUP_D(Zend_Session_Validator_Interface);
+
 
 /**
  * @brief
@@ -23,13 +31,23 @@ PHP_MINIT_FUNCTION(zf1)
 	(void)type;
 	(void)module_number;
 
+	ZEND_MODULE_STARTUP_N(Zend_Exception)(INIT_FUNC_ARGS_PASSTHRU);
+
+	ZEND_MODULE_STARTUP_N(Zend_Acl_Exception)(INIT_FUNC_ARGS_PASSTHRU);
+	ZEND_MODULE_STARTUP_N(Zend_Acl_Role_Registry_Exception)(INIT_FUNC_ARGS_PASSTHRU);
 	ZEND_MODULE_STARTUP_N(Zend_Acl_Resource_Interface)(INIT_FUNC_ARGS_PASSTHRU);
 	ZEND_MODULE_STARTUP_N(Zend_Acl_Role_Interface)(INIT_FUNC_ARGS_PASSTHRU);
 
+	ZEND_MODULE_STARTUP_N(Zend_Auth_Exception)(INIT_FUNC_ARGS_PASSTHRU);
 	ZEND_MODULE_STARTUP_N(Zend_Auth_Storage_Interface)(INIT_FUNC_ARGS_PASSTHRU);
 	ZEND_MODULE_STARTUP_N(Zend_Auth_Adapter_Interface)(INIT_FUNC_ARGS_PASSTHRU);
 
+	ZEND_MODULE_STARTUP_N(Zend_Application_Exception)(INIT_FUNC_ARGS_PASSTHRU);
+	ZEND_MODULE_STARTUP_N(Zend_Application_Resource_Exception)(INIT_FUNC_ARGS_PASSTHRU);
+
 	ZEND_MODULE_STARTUP_N(Zend_Filter_Interface)(INIT_FUNC_ARGS_PASSTHRU);
+
+	ZEND_MODULE_STARTUP_N(Zend_Session_Validator_Interface)(INIT_FUNC_ARGS_PASSTHRU);
 
 	return SUCCESS;
 }
