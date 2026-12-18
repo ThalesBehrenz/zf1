@@ -1,20 +1,20 @@
 # Zend Framework 1 – C-Extension Progress
 
-- **Fully integrated (`[x]`):** 5 / 2215 Files (**0.23 %**)
-## Acl (2/8)
+- **Fully integrated (`[x]`):** 12 / 2215 Files (**0.54 %**)
+## Acl (4/8)
 
 | Status | PHP-File (`library/Zend/...`) | ZF1 Symbol (`ZEND_MODULE_STARTUP_N`) | C-File |
 | :--- | :--- | :--- | :--- |
 | [ ] | `Acl/Assert/Interface.php` | `Zend_Acl_Assert_Interface` | `zend/acl/assert/interface.c` |
-| [ ] | `Acl/Exception.php` | `Zend_Acl_Exception` | `zend/acl/exception.c` |
+| [x] | `Acl/Exception.php` | `Zend_Acl_Exception` | `zend/acl/exception.c` |
 | [ ] | `Acl/Resource.php` | `Zend_Acl_Resource` | `zend/acl/resource.c` |
 | [x] | `Acl/Resource/Interface.php` | `Zend_Acl_Resource_Interface` | `zend/acl/resource/interface.c` |
 | [ ] | `Acl/Role.php` | `Zend_Acl_Role` | `zend/acl/role.c` |
 | [x] | `Acl/Role/Interface.php` | `Zend_Acl_Role_Interface` | `zend/acl/role/interface.c` |
 | [ ] | `Acl/Role/Registry.php` | `Zend_Acl_Role_Registry` | `zend/acl/role/registry.c` |
-| [ ] | `Acl/Role/Registry/Exception.php` | `Zend_Acl_Role_Registry_Exception` | `zend/acl/role/registry/exception.c` |
+| [x] | `Acl/Role/Registry/Exception.php` | `Zend_Acl_Role_Registry_Exception` | `zend/acl/role/registry/exception.c` |
 
-## Application (0/27)
+## Application (2/27)
 
 | Status | PHP-File (`library/Zend/...`) | ZF1 Symbol (`ZEND_MODULE_STARTUP_N`) | C-File |
 | :--- | :--- | :--- | :--- |
@@ -23,13 +23,13 @@
 | [ ] | `Application/Bootstrap/Bootstrapper.php` | `Zend_Application_Bootstrap_Bootstrapper` | `zend/application/bootstrap/bootstrapper.c` |
 | [ ] | `Application/Bootstrap/Exception.php` | `Zend_Application_Bootstrap_Exception` | `zend/application/bootstrap/exception.c` |
 | [ ] | `Application/Bootstrap/ResourceBootstrapper.php` | `Zend_Application_Bootstrap_ResourceBootstrapper` | `zend/application/bootstrap/resourcebootstrapper.c` |
-| [ ] | `Application/Exception.php` | `Zend_Application_Exception` | `zend/application/exception.c` |
+| [x] | `Application/Exception.php` | `Zend_Application_Exception` | `zend/application/exception.c` |
 | [ ] | `Application/Module/Autoloader.php` | `Zend_Application_Module_Autoloader` | `zend/application/module/autoloader.c` |
 | [ ] | `Application/Module/Bootstrap.php` | `Zend_Application_Module_Bootstrap` | `zend/application/module/bootstrap.c` |
 | [ ] | `Application/Resource/Cachemanager.php` | `Zend_Application_Resource_Cachemanager` | `zend/application/resource/cachemanager.c` |
 | [ ] | `Application/Resource/Db.php` | `Zend_Application_Resource_Db` | `zend/application/resource/db.c` |
 | [ ] | `Application/Resource/Dojo.php` | `Zend_Application_Resource_Dojo` | `zend/application/resource/dojo.c` |
-| [ ] | `Application/Resource/Exception.php` | `Zend_Application_Resource_Exception` | `zend/application/resource/exception.c` |
+| [x] | `Application/Resource/Exception.php` | `Zend_Application_Resource_Exception` | `zend/application/resource/exception.c` |
 | [ ] | `Application/Resource/Frontcontroller.php` | `Zend_Application_Resource_Frontcontroller` | `zend/application/resource/frontcontroller.c` |
 | [ ] | `Application/Resource/Layout.php` | `Zend_Application_Resource_Layout` | `zend/application/resource/layout.c` |
 | [ ] | `Application/Resource/Locale.php` | `Zend_Application_Resource_Locale` | `zend/application/resource/locale.c` |
@@ -46,7 +46,7 @@
 | [ ] | `Application/Resource/Useragent.php` | `Zend_Application_Resource_Useragent` | `zend/application/resource/useragent.c` |
 | [ ] | `Application/Resource/View.php` | `Zend_Application_Resource_View` | `zend/application/resource/view.c` |
 
-## Auth (2/16)
+## Auth (3/16)
 
 | Status | PHP-File (`library/Zend/...`) | ZF1 Symbol (`ZEND_MODULE_STARTUP_N`) | C-File |
 | :--- | :--- | :--- | :--- |
@@ -60,7 +60,7 @@
 | [x] | `Auth/Adapter/Interface.php` | `Zend_Auth_Adapter_Interface` | `zend/auth/adapter/interface.c` |
 | [ ] | `Auth/Adapter/Ldap.php` | `Zend_Auth_Adapter_Ldap` | `zend/auth/adapter/ldap.c` |
 | [ ] | `Auth/Adapter/OpenId.php` | `Zend_Auth_Adapter_OpenId` | `zend/auth/adapter/openid.c` |
-| [ ] | `Auth/Exception.php` | `Zend_Auth_Exception` | `zend/auth/exception.c` |
+| [x] | `Auth/Exception.php` | `Zend_Auth_Exception` | `zend/auth/exception.c` |
 | [ ] | `Auth/Result.php` | `Zend_Auth_Result` | `zend/auth/result.c` |
 | [ ] | `Auth/Storage/Exception.php` | `Zend_Auth_Storage_Exception` | `zend/auth/storage/exception.c` |
 | [x] | `Auth/Storage/Interface.php` | `Zend_Auth_Storage_Interface` | `zend/auth/storage/interface.c` |
@@ -291,7 +291,7 @@
 | [ ] | `Controller/Router/Route/Regex.php` | `Zend_Controller_Router_Route_Regex` | `zend/controller/router/route/regex.c` |
 | [ ] | `Controller/Router/Route/Static.php` | `Zend_Controller_Router_Route_Static` | `zend/controller/router/route/static.c` |
 
-## Core (Root) (0/43)
+## Core (Root) (1/43)
 
 | Status | PHP-File (`library/Zend/...`) | ZF1 Symbol (`ZEND_MODULE_STARTUP_N`) | C-File |
 | :--- | :--- | :--- | :--- |
@@ -307,7 +307,7 @@
 | [ ] | `Db.php` | `Zend_Db` | `zend/db.c` |
 | [ ] | `Debug.php` | `Zend_Debug` | `zend/debug.c` |
 | [ ] | `Dojo.php` | `Zend_Dojo` | `zend/dojo.c` |
-| [ ] | `Exception.php` | `Zend_Exception` | `zend/exception.c` |
+| [x] | `Exception.php` | `Zend_Exception` | `zend/exception.c` |
 | [ ] | `Feed.php` | `Zend_Feed` | `zend/feed.c` |
 | [ ] | `Filter.php` | `Zend_Filter` | `zend/filter.c` |
 | [ ] | `Form.php` | `Zend_Form` | `zend/form.c` |
@@ -1978,7 +1978,7 @@
 | [ ] | `Service/WindowsAzure/Storage/TableEntityQuery.php` | `Zend_Service_WindowsAzure_Storage_TableEntityQuery` | `zend/service/windowsazure/storage/tableentityquery.c` |
 | [ ] | `Service/WindowsAzure/Storage/TableInstance.php` | `Zend_Service_WindowsAzure_Storage_TableInstance` | `zend/service/windowsazure/storage/tableinstance.c` |
 
-## Session (0/11)
+## Session (1/11)
 
 | Status | PHP-File (`library/Zend/...`) | ZF1 Symbol (`ZEND_MODULE_STARTUP_N`) | C-File |
 | :--- | :--- | :--- | :--- |
@@ -1992,7 +1992,7 @@
 | [ ] | `Session/Validator/Abstract.php` | `Zend_Session_Validator_Abstract` | `zend/session/validator/abstract.c` |
 | [ ] | `Session/Validator/Exception.php` | `Zend_Session_Validator_Exception` | `zend/session/validator/exception.c` |
 | [ ] | `Session/Validator/HttpUserAgent.php` | `Zend_Session_Validator_HttpUserAgent` | `zend/session/validator/httpuseragent.c` |
-| [ ] | `Session/Validator/Interface.php` | `Zend_Session_Validator_Interface` | `zend/session/validator/interface.c` |
+| [x] | `Session/Validator/Interface.php` | `Zend_Session_Validator_Interface` | `zend/session/validator/interface.c` |
 
 ## Soap (0/19)
 

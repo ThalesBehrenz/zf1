@@ -11,5 +11,11 @@
         </group>
         <group id="Zend_Filter" title="Filter" brief="">
         </group>
+        <group id="Zend_Session" title="Session" brief="">
+            <group id="Zend_Session_Validator" title="Validator" brief="" />
+        </group>
+        <group id="Zend_Application" title="Application" brief="">
+            <group id="Zend_Application_Resource" title="Resource" brief="" />
+        </group>
     </group>
 </groups>
