@@ -1,0 +1,42 @@
+# CLion / JetBrains IDE-Dateien
+.idea/
+*.iml
+
+# CMake & Build-Verzeichnisse
+cmake-build-*/
+build/
+out/
+
+# Kompilierte Objektdateien & Binaries (Linux/Debian)
+*.o
+*.obj
+*.a
+*.so
+*.out
+*.app
+*.exe
+
+# CMake generierte Dateien (falls doch mal in-source gebaut wird)
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+*.ninja
+.ninja_deps
+.ninja_log
+config.h.in
+configure
+configure.ac
+
+# composer
+autom4te.cache
+vendor/
+generate_checklist.php
+generate_dox_groups.php
+php_errors.log
+composer.lock
+run-tests.php
+stubs/**/*_arginfo.h
+docs/html/*
+docs/latex/*
+docs/groups.xml
