@@ -27,7 +27,7 @@ jobs:
       - name: Abhängigkeiten installieren
         run: |
           sudo apt-get update
-          sudo apt-get install -y php-dev php-cli lcov doxygen graphviz python3-pip
+          sudo apt-get install -y php-dev php-cli php-xml ccache lcov doxygen graphviz python3-pip
           pip install mkdocs-material
 
       - name: phpDocumentor herunterladen
@@ -35,19 +35,9 @@ jobs:
           curl -L https://phpdoc.org -o phpDocumentor.phar
           chmod +x phpDocumentor.phar
 
-      - name: PHP-Extension mit Coverage kompilieren
+      - name: Build & Tests über build.sh ausführen
         run: |
-          phpize
-          ./configure CFLAGS="-O0 -g --coverage -Wno-error=shadow" LDFLAGS="--coverage"
-          make -j4
-
-      - name: PHP-Tests (.phpt) ausführen
-        env:
-          NO_INTERACTION: 1
-          REPORT_EXIT_STATUS: 1
-        run: |
-          set -o pipefail
-          if make test | tee test_output.txt; then
+          if COVERAGE=1 bash build.sh; then
             echo "TEST_EXIT_CODE=0" >> "$GITHUB_ENV"
           else
             echo "TEST_EXIT_CODE=1" >> "$GITHUB_ENV"
@@ -68,7 +58,7 @@ jobs:
       - name: C-Coverage Bericht generieren (docs/coverage)
         run: |
           mkdir -p docs/coverage
-          lcov --capture --directory . --output-file coverage.info
+          lcov --capture --directory build --output-file coverage.info
           lcov --remove coverage.info '/usr/*' --output-file coverage.info
           genhtml coverage.info --output-directory docs/coverage
 
@@ -101,3 +91,4 @@ jobs:
       - name: Build-Status prüfen
         if: env.TEST_EXIT_CODE != '0'
         run: exit 1
+
