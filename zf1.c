@@ -22,7 +22,6 @@ ZEND_MODULE_STARTUP_D(Zend_Application_Resource_Exception);
 ZEND_MODULE_STARTUP_D(Zend_Filter_Interface);
 ZEND_MODULE_STARTUP_D(Zend_Session_Validator_Interface);
 
-
 /**
  * @brief
  */
