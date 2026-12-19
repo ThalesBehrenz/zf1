@@ -69,20 +69,17 @@ jobs:
           sed -r "s/\x1B\[([0-9]{1,3}(;[0-9]{1,2};?)?)?[mGK]//g" test_output.txt >> docs/tests.md
           printf "\n\`\`\`\n" >> docs/tests.md
 
-      - name: C-Coverage Bericht generieren (docs/coverage)
+      - name: C-Coverage Bericht generieren (docs/coverage-report)
         run: |
-          mkdir -p docs/coverage
-          echo "Gefundene GCNO-Dateien:" && find . -name "*.gcno"
-          echo "Gefundene GCDA-Dateien:" && find . -name "*.gcda"
-          
+          mkdir -p docs/coverage-report
           lcov --capture --directory . --output-file coverage.info --ignore-errors empty,gcov,source || true
           if [ -s coverage.info ]; then
             lcov --extract coverage.info "*/zf1.c" "*/zend/*" --output-file coverage.info --ignore-errors empty,unused || true
-            genhtml coverage.info --output-directory docs/coverage --ignore-errors empty || true
+            genhtml coverage.info --output-directory docs/coverage-report --ignore-errors empty || true
           fi
           
-          if [ ! -f docs/coverage/index.html ]; then
-            echo "<h1>Keine Coverage-Daten erzeugt (siehe Test-Ergebnisse)</h1>" > docs/coverage/index.html
+          if [ ! -f docs/coverage-report/index.html ]; then
+            echo "<h1>Keine Coverage-Daten erzeugt (siehe Test-Ergebnisse)</h1>" > docs/coverage-report/index.html
           fi
 
       - name: Doxygen C-Doku generieren (docs/doxygen)

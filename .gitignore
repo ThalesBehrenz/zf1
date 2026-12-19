@@ -27,6 +27,8 @@ Makefile
 config.h.in
 configure
 configure.ac
+config.h.in~
+configure~
 
 # composer
 autom4te.cache
@@ -41,6 +43,7 @@ docs/html/*
 docs/latex/*
 docs/groups.xml
 docs/tests.md
-docs/coverage/
+docs/coverage-report/
 docs/doxygen/
 docs/stubs/
+build.sh

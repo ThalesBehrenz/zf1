@@ -1,8 +1,6 @@
 site_name: Meine PHP Extension
 theme:
   name: material
-  features:
-    - navigation.instant
 
 nav:
   - Startseite: index.md
