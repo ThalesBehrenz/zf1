@@ -1,0 +1,13 @@
+site_name: Meine PHP Extension
+theme:
+  name: material
+  features:
+    - navigation.instant
+
+nav:
+  - Startseite: index.md
+  - Test-Ergebnisse: tests.md
+  - Code Coverage: coverage/index.html
+  - C-API (Doxygen): doxygen/index.html
+  - PHP-API (Stubs): stubs/index.html
+

@@ -1,0 +1,101 @@
+name: Build, Test & Deploy Docs
+
+on:
+  push:
+    branches: [ "main" ]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Repository auschecken
+        uses: actions/checkout@v4
+
+      - name: Abhängigkeiten installieren
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y php-dev php-cli lcov doxygen graphviz python3-pip
+          pip install mkdocs-material
+
+      - name: phpDocumentor herunterladen
+        run: |
+          curl -L https://phpdoc.org -o phpDocumentor.phar
+          chmod +x phpDocumentor.phar
+
+      - name: PHP-Extension mit Coverage kompilieren
+        run: |
+          phpize
+          ./configure CFLAGS="-O0 -g --coverage" LDFLAGS="--coverage"
+          make -j\$(nproc)
+
+      - name: PHP-Tests (.phpt) ausführen
+        env:
+          NO_INTERACTION: 1
+          REPORT_EXIT_STATUS: 1
+        run: |
+          set +e
+          make test | tee test_output.txt
+          echo "TEST_EXIT_CODE=\({PIPESTATUS[0]}" >> \)GITHUB_ENV
+
+      - name: Test-Bericht generieren (docs/tests.md)
+        run: |
+          if [ "\$TEST_EXIT_CODE" -eq 0 ]; then
+            STATUS="✅ **ALLE TESTS BESTANDEN (PASS)**"
+          else
+            STATUS="❌ **TESTS FEHLGESCHLAGEN (FAIL)**"
+          fi
+
+          cat << 'EOF' > docs/tests.md
+          # Test-Ergebnisse (`make test`)
+
+          Status des letzten Builds: STATUS_PLACEHOLDER
+
+          ## Zusammenfassung & Log
+          ```text
+          EOF
+          
+          sed -i "s|STATUS_PLACEHOLDER|\$STATUS|g" docs/tests.md
+          sed -r "s/\x1B\[([0-9]{1,3}(;[0-9]{1,2};?)?)?[mGK]//g" test_output.txt >> docs/tests.md
+          echo '```' >> docs/tests.md
+
+      - name: C-Coverage Bericht generieren (docs/coverage)
+        run: |
+          mkdir -p docs/coverage
+          lcov --capture --directory . --output-file coverage.info
+          lcov --remove coverage.info '/usr/*' --output-file coverage.info
+          genhtml coverage.info --output-directory docs/coverage
+
+      - name: Doxygen C-Doku generieren (docs/doxygen)
+        run: |
+          mkdir -p docs/doxygen
+          if [ ! -f Doxyfile ]; then doxygen -g; fi
+          sed -i 's|OUTPUT_DIRECTORY.*|OUTPUT_DIRECTORY = docs/doxygen|g' Doxyfile
+          sed -i 's|HTML_OUTPUT.*|HTML_OUTPUT = .|g' Doxyfile
+          sed -i 's|RECURSIVE.*|RECURSIVE = YES|g' Doxyfile
+          doxygen Doxyfile
+
+      - name: PHP-Stubs Doku generieren (docs/stubs)
+        run: |
+          mkdir -p docs/stubs
+          ./phpDocumentor.phar -d stubs -t docs/stubs
+
+      - name: MkDocs Seite bauen
+        run: mkdocs build --site-dir _site
+
+      - name: GitHub Pages Artefakt hochladen
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '_site'
+
+      - name: Auf GitHub Pages veröffentlichen
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Build-Status prüfen
+        if: env.TEST_EXIT_CODE != '0'
+        run: exit 1

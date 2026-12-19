@@ -40,3 +40,7 @@ stubs/**/*_arginfo.h
 docs/html/*
 docs/latex/*
 docs/groups.xml
+docs/tests.md
+docs/coverage/
+docs/doxygen/
+docs/stubs/
