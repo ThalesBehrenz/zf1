@@ -42,7 +42,8 @@ jobs:
           phpize
           ./configure --enable-zf1 --enable-zf1-debug CFLAGS="-O0 -g3 --coverage" LDFLAGS="--coverage"
           sed -i 's/-Werror//g' Makefile
-          make -j4
+          sed -i 's/-std=c99/-std=c99 --coverage/g' Makefile
+          make -j4 EXTRA_LDFLAGS="--coverage"
 
       - name: PHP-Tests (.phpt) ausführen
         env:
@@ -71,9 +72,13 @@ jobs:
       - name: C-Coverage Bericht generieren (docs/coverage)
         run: |
           mkdir -p docs/coverage
-          lcov --capture --directory . --output-file coverage.info
-          lcov --extract coverage.info "*/zf1.c" "*/zend/*" --output-file coverage.info
-          genhtml coverage.info --output-directory docs/coverage
+          lcov --capture --directory . --output-file coverage.info --ignore-errors empty
+          if [ -s coverage.info ]; then
+            lcov --extract coverage.info "*/zf1.c" "*/zend/*" --output-file coverage.info --ignore-errors empty
+            genhtml coverage.info --output-directory docs/coverage --ignore-errors empty
+          else
+            echo "<h1>Keine Coverage-Daten erzeugt</h1>" > docs/coverage/index.html
+          fi
 
       - name: Doxygen C-Doku generieren (docs/doxygen)
         run: |
