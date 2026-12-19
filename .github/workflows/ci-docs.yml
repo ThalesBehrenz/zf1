@@ -41,7 +41,7 @@ jobs:
         run: |
           phpize
           ./configure --enable-zf1 --enable-zf1-debug CFLAGS="-O0 -g3 --coverage" LDFLAGS="--coverage"
-          make -j4 EXTRA_CFLAGS="-Wno-error=shadow --coverage"
+          make -j4 EXTRA_CFLAGS="-Wno-error --coverage"
 
       - name: PHP-Tests (.phpt) ausführen
         env:
