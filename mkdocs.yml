@@ -5,7 +5,9 @@ theme:
 
 nav:
   - Startseite: index.md
+  - Test-Ergebnisse: tests.md
   - Code Coverage: coverage.md
   - C-API (Doxygen): doxygen/index.html
   - PHP-API (Stubs): stubs/index.html
+
 
