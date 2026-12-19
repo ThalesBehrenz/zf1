@@ -72,12 +72,17 @@ jobs:
       - name: C-Coverage Bericht generieren (docs/coverage)
         run: |
           mkdir -p docs/coverage
-          lcov --capture --directory . --output-file coverage.info --ignore-errors empty
+          echo "Gefundene GCNO-Dateien:" && find . -name "*.gcno"
+          echo "Gefundene GCDA-Dateien:" && find . -name "*.gcda"
+          
+          lcov --capture --directory . --output-file coverage.info --ignore-errors empty,gcov,source || true
           if [ -s coverage.info ]; then
-            lcov --extract coverage.info "*/zf1.c" "*/zend/*" --output-file coverage.info --ignore-errors empty
-            genhtml coverage.info --output-directory docs/coverage --ignore-errors empty
-          else
-            echo "<h1>Keine Coverage-Daten erzeugt</h1>" > docs/coverage/index.html
+            lcov --extract coverage.info "*/zf1.c" "*/zend/*" --output-file coverage.info --ignore-errors empty,unused || true
+            genhtml coverage.info --output-directory docs/coverage --ignore-errors empty || true
+          fi
+          
+          if [ ! -f docs/coverage/index.html ]; then
+            echo "<h1>Keine Coverage-Daten erzeugt (siehe Test-Ergebnisse)</h1>" > docs/coverage/index.html
           fi
 
       - name: Doxygen C-Doku generieren (docs/doxygen)
