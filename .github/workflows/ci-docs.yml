@@ -58,16 +58,7 @@ jobs:
           fi
 
       - name: Test-Bericht generieren (docs/tests.md)
-        run: |
-          if [ "$TEST_EXIT_CODE" = "0" ]; then
-            STATUS="✅ **ALLE TESTS BESTANDEN (PASS)**"
-          else
-            STATUS="❌ **TESTS FEHLGESCHLAGEN (FAIL)**"
-          fi
-
-          printf -- "---\nhide:\n  - toc\n---\n\n# Test-Ergebnisse (\`make test\`)\n\nStatus des letzten Builds: %s\n\n## Zusammenfassung & Log\n\`\`\`text\n" "$STATUS" > docs/tests.md
-          sed -r "s/\x1B\[([0-9]{1,3}(;[0-9]{1,2};?)?)?[mGK]//g" test_output.txt >> docs/tests.md
-          printf "\n\`\`\`\n" >> docs/tests.md
+        run: python3 scripts/format_tests.py
 
       - name: C-Coverage Bericht generieren (docs/coverage-report)
         run: |
