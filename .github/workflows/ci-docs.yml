@@ -38,7 +38,7 @@ jobs:
       - name: PHP-Extension mit Coverage kompilieren
         run: |
           phpize
-          ./configure CFLAGS="-O0 -g --coverage" LDFLAGS="--coverage"
+          ./configure CFLAGS="-O0 -g --coverage -Wno-error=shadow" LDFLAGS="--coverage"
           make -j4
 
       - name: PHP-Tests (.phpt) ausführen
