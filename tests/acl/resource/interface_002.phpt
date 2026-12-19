@@ -7,5 +7,5 @@ zf1
 class InvalidResource implements \Zend\Acl\Resource\InterfaceResource {
 }
 ?>
---EXPECTF--
+--EXPECT--
 Fatal error: Class InvalidResource contains 1 abstract method and must therefore be declared abstract or implement the remaining methods (Zend\Acl\Resource\InterfaceResource::getResourceId) in %s on line %d
