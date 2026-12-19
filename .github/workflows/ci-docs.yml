@@ -37,13 +37,6 @@ jobs:
           sudo apt-get install -y lcov doxygen graphviz python3-pip
           pip install mkdocs-material
 
-      - name: PHP 8.6 gen_stub.php ausführen (optional, falls Stubs neu generiert werden sollen)
-        run: |
-          mkdir -p build_tools
-          curl -sL https://githubusercontent.com -o build_tools/gen_stub.php
-          # Prüft / generiert die _arginfo.h Dateien aus deinen .stub.php Dateien:
-          find stubs -name "*.stub.php" -exec php build_tools/gen_stub.php {} \;
-
       - name: PHP-Extension mit Coverage kompilieren
         run: |
           phpize
@@ -78,7 +71,7 @@ jobs:
         run: |
           mkdir -p docs/coverage
           lcov --capture --directory . --output-file coverage.info
-          lcov --remove coverage.info '/usr/*' --output-file coverage.info
+          lcov --extract coverage.info "*/zf1.c" "*/zend/*" --output-file coverage.info
           genhtml coverage.info --output-directory docs/coverage
 
       - name: Doxygen C-Doku generieren (docs/doxygen)
@@ -87,7 +80,9 @@ jobs:
           if [ ! -f Doxyfile ]; then doxygen -g; fi
           sed -i 's|OUTPUT_DIRECTORY.*|OUTPUT_DIRECTORY = docs/doxygen|g' Doxyfile
           sed -i 's|HTML_OUTPUT.*|HTML_OUTPUT = .|g' Doxyfile
+          sed -i 's|INPUT .*|INPUT = zf1.c php_zf1.h zend|g' Doxyfile
           sed -i 's|RECURSIVE.*|RECURSIVE = YES|g' Doxyfile
+          sed -i 's|OPTIMIZE_OUTPUT_FOR_C.*|OPTIMIZE_OUTPUT_FOR_C = YES|g' Doxyfile
           doxygen Doxyfile
 
       - name: PHP-Stubs Doku generieren (docs/stubs)
