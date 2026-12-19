@@ -65,7 +65,7 @@ jobs:
             STATUS="❌ **TESTS FEHLGESCHLAGEN (FAIL)**"
           fi
 
-          printf "# Test-Ergebnisse (\`make test\`)\n\nStatus des letzten Builds: %s\n\n## Zusammenfassung & Log\n\`\`\`text\n" "$STATUS" > docs/tests.md
+          printf -- "---\nhide:\n  - toc\n---\n\n# Test-Ergebnisse (\`make test\`)\n\nStatus des letzten Builds: %s\n\n## Zusammenfassung & Log\n\`\`\`text\n" "$STATUS" > docs/tests.md
           sed -r "s/\x1B\[([0-9]{1,3}(;[0-9]{1,2};?)?)?[mGK]//g" test_output.txt >> docs/tests.md
           printf "\n\`\`\`\n" >> docs/tests.md
 
