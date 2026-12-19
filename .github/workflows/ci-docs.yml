@@ -39,37 +39,31 @@ jobs:
         run: |
           phpize
           ./configure CFLAGS="-O0 -g --coverage" LDFLAGS="--coverage"
-          make -j\$(nproc)
+          make -j4
 
       - name: PHP-Tests (.phpt) ausführen
         env:
           NO_INTERACTION: 1
           REPORT_EXIT_STATUS: 1
         run: |
-          set +e
-          make test | tee test_output.txt
-          echo "TEST_EXIT_CODE=\({PIPESTATUS[0]}" >> \)GITHUB_ENV
+          set -o pipefail
+          if make test | tee test_output.txt; then
+            echo "TEST_EXIT_CODE=0" >> "$GITHUB_ENV"
+          else
+            echo "TEST_EXIT_CODE=1" >> "$GITHUB_ENV"
+          fi
 
       - name: Test-Bericht generieren (docs/tests.md)
         run: |
-          if [ "\$TEST_EXIT_CODE" -eq 0 ]; then
+          if [ "$TEST_EXIT_CODE" = "0" ]; then
             STATUS="✅ **ALLE TESTS BESTANDEN (PASS)**"
           else
             STATUS="❌ **TESTS FEHLGESCHLAGEN (FAIL)**"
           fi
 
-          cat << 'EOF' > docs/tests.md
-          # Test-Ergebnisse (`make test`)
-
-          Status des letzten Builds: STATUS_PLACEHOLDER
-
-          ## Zusammenfassung & Log
-          ```text
-          EOF
-          
-          sed -i "s|STATUS_PLACEHOLDER|\$STATUS|g" docs/tests.md
+          printf "# Test-Ergebnisse (\`make test\`)\n\nStatus des letzten Builds: %s\n\n## Zusammenfassung & Log\n\`\`\`text\n" "$STATUS" > docs/tests.md
           sed -r "s/\x1B\[([0-9]{1,3}(;[0-9]{1,2};?)?)?[mGK]//g" test_output.txt >> docs/tests.md
-          echo '```' >> docs/tests.md
+          printf "\n\`\`\`\n" >> docs/tests.md
 
       - name: C-Coverage Bericht generieren (docs/coverage)
         run: |
