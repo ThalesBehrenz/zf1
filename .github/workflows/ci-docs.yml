@@ -76,34 +76,13 @@ jobs:
             BANNER='<div style="padding:1rem;border-left:6px solid #ea4335;background:#fce8e6;color:#c5221f;font-weight:bold;border-radius:4px;">❌ TESTS FEHLGESCHLAGEN (FAIL)</div>'
           fi
 
-          # ANSI-Farbcodes entfernen
           sed -r "s/\x1B\[([0-9]{1,3}(;[0-9]{1,2};?)?)?[mGK]//g" test_output.txt > clean_test.txt
 
-          cat << EOF > docs/tests.md
-          ---
-          hide:
-            - toc
-          ---
-
-          # Test-Ergebnisse (\`make test\`)
-
-          $BANNER
-
-          ## Test Result Summary
-          \`\`\`text
-          EOF
-
+          printf -- "---\nhide:\n  - toc\n---\n\n# Test-Ergebnisse (\`make test\`)\n\n%s\n\n## Test Result Summary\n\`\`\`text\n" "$BANNER" > docs/tests.md
           sed -n '/TEST RESULT SUMMARY/,$p' clean_test.txt >> docs/tests.md
-
-          cat << 'EOF' >> docs/tests.md
-          ```
-
-          ## Detailliertes Test-Log
-          ```text
-          EOF
-
+          printf -- "\n\`\`\`\n\n## Detailliertes Test-Log\n\`\`\`text\n" >> docs/tests.md
           cat clean_test.txt >> docs/tests.md
-          echo '```' >> docs/tests.md
+          printf -- "\n\`\`\`\n" >> docs/tests.md
 
       - name: C-Coverage Bericht generieren (docs/coverage-report)
         run: |
