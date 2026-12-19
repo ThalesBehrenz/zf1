@@ -1,0 +1,88 @@
+/* Automatisch generiert aus docs/groups.xml */
+
+/**
+ * @defgroup Zend Zend
+ * @brief
+ * @{
+ */
+
+	/**
+	 * @defgroup Zend_Acl Acl
+	 * @ingroup Zend
+	 * @brief Access Control Lists
+	 * @{
+	 */
+
+		/**
+		 * @defgroup Zend_Acl_Resource Resource
+		 * @ingroup Zend_Acl
+		 * @brief
+		 */
+
+		/**
+		 * @defgroup Zend_Acl_Role Role
+		 * @ingroup Zend_Acl
+		 * @brief
+		 */
+
+	/** @} */ // Ende Zend_Acl
+
+	/**
+	 * @defgroup Zend_Auth Auth
+	 * @ingroup Zend
+	 * @brief
+	 * @{
+	 */
+
+		/**
+		 * @defgroup Zend_Auth_Storage Storage
+		 * @ingroup Zend_Auth
+		 * @brief
+		 */
+
+		/**
+		 * @defgroup Zend_Auth_Adapter Adapter
+		 * @ingroup Zend_Auth
+		 * @brief
+		 */
+
+	/** @} */ // Ende Zend_Auth
+
+	/**
+	 * @defgroup Zend_Filter Filter
+	 * @ingroup Zend
+	 * @brief
+	 */
+
+	/**
+	 * @defgroup Zend_Session Session
+	 * @ingroup Zend
+	 * @brief
+	 * @{
+	 */
+
+		/**
+		 * @defgroup Zend_Session_Validator Validator
+		 * @ingroup Zend_Session
+		 * @brief
+		 */
+
+	/** @} */ // Ende Zend_Session
+
+	/**
+	 * @defgroup Zend_Application Application
+	 * @ingroup Zend
+	 * @brief
+	 * @{
+	 */
+
+		/**
+		 * @defgroup Zend_Application_Resource Resource
+		 * @ingroup Zend_Application
+		 * @brief
+		 */
+
+	/** @} */ // Ende Zend_Application
+
+/** @} */ // Ende Zend
+
