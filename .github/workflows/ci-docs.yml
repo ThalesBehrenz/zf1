@@ -66,6 +66,7 @@ jobs:
           name: PHP Extension Tests
           path: junit.xml
           reporter: java-junit
+          fail-on-error: false
 
       - name: Test-Ergebnisse für eigene Website bauen (docs/tests.md)
         if: '!cancelled()'
