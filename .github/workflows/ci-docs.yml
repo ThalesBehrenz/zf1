@@ -8,6 +8,7 @@ permissions:
   contents: read
   pages: write
   id-token: write
+  checks: write
 
 concurrency:
   group: "pages"
@@ -49,16 +50,30 @@ jobs:
         env:
           NO_INTERACTION: 1
           REPORT_EXIT_STATUS: 1
+          TEST_PHP_JUNIT: junit.xml
         run: |
           set -o pipefail
           if make test TEST_PHP_ARGS="-q -j4" | tee test_output.txt; then
-            echo "TEST_EXIT_CODE=0" >> "$GITHUB_ENV"
+            echo "TEST_EXIT_CODE=0" >> "\$GITHUB_ENV"
           else
-            echo "TEST_EXIT_CODE=1" >> "$GITHUB_ENV"
+            echo "TEST_EXIT_CODE=1" >> "\$GITHUB_ENV"
           fi
 
-      - name: Test-Bericht generieren (docs/tests.md)
-        run: python3 scripts/format_tests.py
+      - name: Test-Ergebnisse nativ in GitHub anzeigen (JUnit)
+        uses: dorny/test-reporter@v1
+        if: always()
+        with:
+          name: PHP Extension Tests
+          path: junit.xml
+          reporter: java-junit
+
+      - name: Test Summary in GitHub Actions schreiben
+        if: always()
+        run: |
+          echo "### PHP Test Result Summary" >> "\$GITHUB_STEP_SUMMARY"
+          echo '```text' >> "\$GITHUB_STEP_SUMMARY"
+          sed -n '/TEST RESULT SUMMARY/,\(p' test_output.txt >> "\)GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
 
       - name: C-Coverage Bericht generieren (docs/coverage-report)
         run: |
@@ -70,7 +85,7 @@ jobs:
           fi
           
           if [ ! -f docs/coverage-report/index.html ]; then
-            echo "<h1>Keine Coverage-Daten erzeugt (siehe Test-Ergebnisse)</h1>" > docs/coverage-report/index.html
+            echo "<h1>Keine Coverage-Daten erzeugt</h1>" > docs/coverage-report/index.html
           fi
 
       - name: Doxygen C-Doku generieren (docs/doxygen)
