@@ -99,7 +99,9 @@ jobs:
       - name: PHP-Stubs Doku generieren (docs/stubs)
         run: |
           mkdir -p docs/stubs
-          phpDocumentor -d stubs -t docs/stubs
+          curl -sL https://github.com -o phpDocumentor.phar
+          chmod +x phpDocumentor.phar
+          php -d error_reporting="E_ALL & ~E_DEPRECATED" phpDocumentor.phar -d stubs -t docs/stubs
 
       - name: MkDocs Seite bauen
         run: mkdocs build --site-dir _site
